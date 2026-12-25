@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório da Loja K'infor — acessos, tempo e cliques</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#F6F4FB;color:#121029;margin:0;padding:24px}
+main{max-width:900px;margin:auto}h1{font-size:22px}h2{font-size:17px;margin-top:28px}
+.cards{display:flex;gap:12px;flex-wrap:wrap}.card{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 2px 10px rgba(20,10,60,.08);min-width:150px}
+.card b{font-size:26px;display:block}.card span{color:#4B4766;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+td,th{padding:9px 12px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+.bar{height:10px;background:linear-gradient(90deg,#3524A8,#A855F7);border-radius:5px}
+a{color:#3524A8}.nota{color:#4B4766;font-size:13px;line-height:1.55}</style></head>
+<body><main>
+<h1>📊 Relatório da Loja K'infor — equipamentos</h1>
+<p class="nota">Dados dos últimos 7 dias, coletados na própria página (acessos, tempo e cliques).
+Relatório oficial complementar (origem das visitas, países, aparelhos):
+<a href="https://dash.cloudflare.com/0354f407d19098d714321ac9bbb9ca01/web-analytics" target="_blank" rel="noopener">Cloudflare Web Analytics</a>
+(conta da casa — o gráfico é da loja.kinfor.com.br).</p>
+<div class="cards" id="cards"><div class="card"><span>carregando…</span></div></div>
+<h2>Cliques por categoria (produtos)</h2><table id="tcats"><tr><th>Categoria</th><th style="width:45%">Cliques</th><th></th></tr></table>
+<h2>Onde clicaram (ações)</h2><table id="tacoes"><tr><th>Ação</th><th style="width:45%">Cliques</th><th></th></tr></table>
+<h2>Páginas mais navegadas</h2><table id="trotas"><tr><th>Página</th><th style="width:45%">Acessos</th><th></th></tr></table>
+<h2>Origem das visitas</h2><table id="torig"><tr><th>Origem</th><th style="width:45%">Visitas</th><th></th></tr></table>
+<p class="nota">Tempo médio = pulsos de 30 segundos com a página aberta e visível ÷ visitas.
+Os contadores são agregados e anônimos (nenhum dado pessoal é coletado).</p>
+<script>
+var NS="loja-kinfor", CATS=["a-classificar", "acessorios-e-outros", "armazenamento", "audio", "automacao-e-pdv", "beleza-e-cuidado-pessoal", "cabos-e-adaptadores", "cadeiras-e-mesas-gamer", "cameras-e-webcams", "casa-e-utilidades", "celulares-e-tablets", "energia-e-protecao", "ferramentas-e-manutencao", "fontes", "gabinetes", "games-e-acessorios", "impressoras-e-insumos", "kits-de-upgrade", "kits-teclado-e-mouse", "memorias-ram", "monitores", "mousepads", "mouses", "notebooks-e-computadores", "placas-de-video", "placas-mae", "processadores", "redes", "refrigeracao", "seguranca-e-cftv", "teclados"];
+var ACOES=[["click-whats-flutuante","WhatsApp (botão flutuante)"],["click-whats-produto","WhatsApp na página do produto"],
+["click-whats-kit","WhatsApp na página do kit"],["click-carrinho-fechar","Fechar pedido no WhatsApp (carrinho)"],
+["click-whats-pagina","WhatsApp (outros botões)"],["click-kit","Kits (cliques em comprar)"],["click-compartilhar","Compartilhar a loja"],["click-musica","Botão da música"]];
+var ROTAS=[["home","Início"],["categoria","Categorias"],["produto","Produtos"],["kit","Kits"],["gamers","Gamers"],["sistemas","Sistemas"],["carrinho","Carrinho"],["lojista","Área do lojista"],["outra","Outras"]];
+var ORIG=[["google","Google"],["instagram","Instagram"],["facebook","Facebook"],["whatsapp","WhatsApp"],["direto","Direto / link salvo"],["outro","Outros sites"]];
+function dia(off){var d=new Date();d.setDate(d.getDate()-off);function p(n){return (n<10?"0":"")+n;}return ""+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());}
+function info(key){return fetch("https://abacus.jasoncameron.dev/info/"+NS+"/"+key).then(function(r){return r.json();}).then(function(j){return j.value||0;}).catch(function(){return 0;});}
+function linha(nome,v,max){return "<tr><td>"+nome+"</td><td><div class='bar' style='width:"+Math.max(2,Math.round(100*v/Math.max(1,max)))+"%'></div></td><td><b>"+v+"</b></td></tr>";}
+Promise.all([0,1,2,3,4,5,6].map(function(i){return Promise.all([info("view-"+dia(i)),info("visita-"+dia(i)),info("tempo-"+dia(i)),info("whats-"+dia(i))]);}))
+.then(function(rows){
+  var tv=0,ts=0,tt=0,tw=0; rows.forEach(function(r){tv+=r[0];ts+=r[1];tt+=r[2];tw+=r[3];});
+  var hoje=rows[0];
+  document.getElementById("cards").innerHTML=
+   "<div class='card'><b>"+hoje[0]+"</b><span>acessos hoje</span></div>"+
+   "<div class='card'><b>"+hoje[1]+"</b><span>visitas hoje</span></div>"+
+   "<div class='card'><b>"+(hoje[1]?Math.round(hoje[2]*30/hoje[1]/60*10)/10:0)+" min</b><span>tempo médio hoje</span></div>"+
+   "<div class='card'><b>"+hoje[3]+"</b><span>cliques no WhatsApp hoje</span></div>"+
+   "<div class='card'><b>"+tv+"</b><span>acessos em 7 dias</span></div>"+
+   "<div class='card'><b>"+ts+"</b><span>visitas em 7 dias</span></div>"+
+   "<div class='card'><b>"+tw+"</b><span>WhatsApp em 7 dias</span></div>";
+  var jobs=[];
+  CATS.forEach(function(c){ jobs.push(info("click-produto-"+c).then(function(v){return [c,v];})); });
+  return Promise.all(jobs).then(function(res){
+    res.sort(function(a,b){return b[1]-a[1];}); var mx=res.length?res[0][1]:0;
+    document.getElementById("tcats").innerHTML="<tr><th>Categoria</th><th style='width:45%'>Cliques</th><th></th></tr>"+res.map(function(r){return linha(r[0].replace(/-/g," "),r[1],mx);}).join("");
+  });
+}).then(function(){
+  return Promise.all(ACOES.map(function(a){return info(a[0]).then(function(v){return [a[1],v];});}));
+}).then(function(res){
+  res.sort(function(a,b){return b[1]-a[1];}); var mx=res.length?res[0][1]:0;
+  document.getElementById("tacoes").innerHTML="<tr><th>Ação</th><th style='width:45%'>Cliques</th><th></th></tr>"+res.map(function(r){return linha(r[0],r[1],mx);}).join("");
+  return Promise.all(ROTAS.map(function(a){return info("rota-"+a[0]).then(function(v){return [a[1],v];});}));
+}).then(function(res){
+  res.sort(function(a,b){return b[1]-a[1];}); var mx=res.length?res[0][1]:0;
+  document.getElementById("trotas").innerHTML="<tr><th>Página</th><th style='width:45%'>Acessos</th><th></th></tr>"+res.map(function(r){return linha(r[0],r[1],mx);}).join("");
+  return Promise.all(ORIG.map(function(a){return info("origem-"+a[0]).then(function(v){return [a[1],v];});}));
+}).then(function(res){
+  res.sort(function(a,b){return b[1]-a[1];}); var mx=res.length?res[0][1]:0;
+  document.getElementById("torig").innerHTML="<tr><th>Origem</th><th style='width:45%'>Visitas</th><th></th></tr>"+res.map(function(r){return linha(r[0],r[1],mx);}).join("");
+});
+</script></main></body></html>
