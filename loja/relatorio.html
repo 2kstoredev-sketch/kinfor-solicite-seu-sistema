@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{var tLoja=localStorage.getItem('loja-tema');if(tLoja==='escuro'||(!tLoja&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('tema-escuro')}catch(e){}</script>
 <title>Relatório da Loja K'infor — acessos, tempo e cliques</title>
 <style>body{font-family:Arial,Helvetica,sans-serif;background:#F6F4FB;color:#121029;margin:0;padding:24px}
 main{max-width:900px;margin:auto}h1{font-size:22px}h2{font-size:17px;margin-top:28px}
@@ -8,8 +9,15 @@ main{max-width:900px;margin:auto}h1{font-size:22px}h2{font-size:17px;margin-top:
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
 td,th{padding:9px 12px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
 .bar{height:10px;background:linear-gradient(90deg,#3524A8,#A855F7);border-radius:5px}
-a{color:#3524A8}.nota{color:#4B4766;font-size:13px;line-height:1.55}</style></head>
+a{color:#3524A8}.nota{color:#4B4766;font-size:13px;line-height:1.55}
+.tema-btn{min-height:40px;border-radius:999px;border:1.5px solid #7028D9;background:transparent;color:#171344;font-weight:bold;padding:7px 15px;cursor:pointer;font-size:14px;white-space:nowrap}
+html.tema-escuro{color-scheme:dark}html.tema-escuro body{background:#0B0920;color:#F5F2FF}
+html.tema-escuro .card,html.tema-escuro table{background:#171344}
+html.tema-escuro .card span,html.tema-escuro .nota{color:#C4B6EC}
+html.tema-escuro td,html.tema-escuro th{border-bottom-color:#3524A8}
+html.tema-escuro a{color:#C9A7FF}html.tema-escuro .tema-btn{color:#EDE7FF;border-color:#A855F7}</style></head>
 <body><main>
+<p style="text-align:right;margin:0"><button id="temaToggle" class="tema-btn" type="button" title="Tema claro/escuro — alterna a tela e lembra a escolha neste aparelho" aria-label="Alternar tema claro ou escuro">🌙 Escuro</button></p>
 <h1>📊 Relatório da Loja K'infor — equipamentos</h1>
 <p class="nota">Dados dos últimos 7 dias, coletados na própria página (acessos, tempo e cliques).
 Relatório oficial complementar (origem das visitas, países, aparelhos):
@@ -64,4 +72,6 @@ Promise.all([0,1,2,3,4,5,6].map(function(i){return Promise.all([info("view-"+dia
   res.sort(function(a,b){return b[1]-a[1];}); var mx=res.length?res[0][1]:0;
   document.getElementById("torig").innerHTML="<tr><th>Origem</th><th style='width:45%'>Visitas</th><th></th></tr>"+res.map(function(r){return linha(r[0],r[1],mx);}).join("");
 });
-</script></main></body></html>
+</script>
+<script>(function(){var b=document.getElementById('temaToggle');if(!b)return;function sync(){var on=document.documentElement.classList.contains('tema-escuro');b.textContent=on?'☀️ Claro':'🌙 Escuro'}sync();b.addEventListener('click',function(){var on=document.documentElement.classList.toggle('tema-escuro');try{localStorage.setItem('loja-tema',on?'escuro':'claro')}catch(e){}sync()})})();</script>
+</main></body></html>

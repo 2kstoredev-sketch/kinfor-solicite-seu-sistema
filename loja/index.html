@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>try{var tLoja=localStorage.getItem('loja-tema');if(tLoja==='escuro'||(!tLoja&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('tema-escuro')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loja K'infor — Equipamentos de Informática | loja.kinfor.com.br</title>
@@ -322,6 +323,23 @@ footer .proto{opacity:.75;font-size:12px}
 .marca-info{margin:2px 26px 18px;min-height:82px;display:flex;align-items:center;gap:18px;background:linear-gradient(145deg,#fff,#EDE8FF);color:var(--texto);border-radius:15px;padding:15px 19px;box-shadow:0 18px 30px rgba(0,0,0,.42),0 5px 0 var(--roxo),inset 0 1px 0 #fff}
 .marca-info b{color:var(--profundo);font-size:19px;white-space:nowrap}.marca-info span{line-height:1.5}.marca-info small{color:var(--roxo);font-weight:bold;white-space:nowrap}
 @media(max-width:640px){.marca-info{margin-left:16px;margin-right:16px;flex-direction:column;align-items:flex-start;gap:5px}}
+
+.tema-btn{min-height:40px;border-radius:999px;border:1.5px solid var(--roxo);background:transparent;color:var(--profundo);font-weight:bold;padding:7px 15px;cursor:pointer;font-size:14px;white-space:nowrap}
+html.tema-escuro{--fundo:#0B0920;--cartao:#171344;--texto:#F5F2FF;--secundario:#C4B6EC;color-scheme:dark}
+html.tema-escuro .tema-btn{color:#EDE7FF;border-color:#A855F7}
+html.tema-escuro .marca span{color:#EDE7FF!important}
+html.tema-escuro h2{color:#EDE7FF}
+html.tema-escuro a{color:#C9A7FF}
+html.tema-escuro .btn-whats,html.tema-escuro .btn-hero,html.tema-escuro .busca-topo button,html.tema-escuro .loja-tag{color:#fff}
+html.tema-escuro .card,html.tema-escuro .grupo-card{border-color:#3524A8}
+html.tema-escuro .busca-topo input{background:#262145;color:#fff;border-color:#4A4180}
+html.tema-escuro .grupo-foto{background:#262145}
+html.tema-escuro .marca-info{background:#262145;color:#F5F2FF}
+html.tema-escuro .marca-info b{color:#EDE7FF}
+html.tema-escuro .kz-op{color:#EDE7FF}
+html.tema-escuro .kz-op:hover{background:#3524A8}
+html.tema-escuro #kz-ctrls button{color:#C9A7FF}
+html.tema-escuro #kz-ctrls{border-top-color:#3524A8}
 </style>
 </head>
 <body>
@@ -338,6 +356,7 @@ footer .proto{opacity:.75;font-size:12px}
     <span class="endereco">loja.kinfor.com.br</span>
     <a title="Falar com a loja no WhatsApp" class="btn-whats" href="https://wa.me/5585987653651?text=Ol%C3%A1!%20Vim%20pela%20loja%20da%20K'infor%20e%20quero%20atendimento." target="_blank" rel="noopener">WhatsApp (85) 98765-3651</a>
     <a title="Ver seu carrinho de compras" class="btn-carrinho-topo" href="#/carrinho">🛒 Carrinho<span class="cart-badge oculto" id="cart-badge">0</span></a>
+    <button id="temaToggle" class="tema-btn" type="button" title="Tema claro/escuro — alterna a tela e lembra a escolha neste aparelho" aria-label="Alternar tema claro ou escuro">🌙 Escuro</button>
   </div>
 </header>
 <div id="faixa-lojista" class="faixa-lojista oculto">
@@ -1652,6 +1671,7 @@ renderizar(typeof PRODUTOS!=='undefined'?PRODUTOS:[]);
 })();
 </script>
 <!-- ORCAMENTO-VISUAL:scripts:fim -->
+<script>(function(){var b=document.getElementById('temaToggle');if(!b)return;function sync(){var on=document.documentElement.classList.contains('tema-escuro');b.textContent=on?'☀️ Claro':'🌙 Escuro'}sync();b.addEventListener('click',function(){var on=document.documentElement.classList.toggle('tema-escuro');try{localStorage.setItem('loja-tema',on?'escuro':'claro')}catch(e){}sync()})})();</script>
 
 <style>
 .loja-flutuantes{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
