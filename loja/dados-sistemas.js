@@ -85,12 +85,12 @@ function renderCarrinho() {
       <span class="ci-nome"><a href="#/produto/${p.id}">${esc(p.nome)}</a><br>
       <small>${fmt(unit)} cada${ativa && p.revenda != null && p.revenda < p.varejo ? ' · <b>revenda</b>' : ''} · ${fmt(precoPix(unit))} no Pix</small></span>
       <span class="ci-qtd">
-        <button type="button" data-menos="${p.id}" aria-label="Diminuir">−</button>
+        <button title="Diminuir a quantidade" type="button" data-menos="${p.id}" aria-label="Diminuir">−</button>
         <b>${q}</b>
-        <button type="button" data-mais="${p.id}" aria-label="Aumentar">+</button>
+        <button title="Aumentar a quantidade" type="button" data-mais="${p.id}" aria-label="Aumentar">+</button>
       </span>
       <b class="ci-total">${fmt(unit * q)}</b>
-      <button type="button" class="ci-remover" data-remover="${p.id}" aria-label="Remover">✕</button>
+      <button title="Remover este item do carrinho" type="button" class="ci-remover" data-remover="${p.id}" aria-label="Remover">✕</button>
     </div>`;
   }).join('');
   box.querySelectorAll('[data-mais]').forEach(b => b.onclick = () => { adicionarAoCarrinho(+b.getAttribute('data-mais'), 1); renderCarrinho(); });
@@ -199,8 +199,8 @@ function cardHTML(p, rotulo) {
     <p class="grupo">${esc(rotulo)}</p>
     ${p.fam ? `<p style="margin:0"><span class="selo-grade">Grade: ${p.famtam} modelos — escolha na página</span></p>` : ''}
     ${blocoPreco(p)}
-    <a class="btn-comprar" href="#/produto/${p.id}">Comprar</a>
-    <button class="btn-add" type="button" data-add="${p.id}">+ Carrinho</button>`;
+    <a title="Ver este produto e comprar" class="btn-comprar" href="#/produto/${p.id}">Comprar</a>
+    <button title="Adicionar este produto ao carrinho" class="btn-add" type="button" data-add="${p.id}">+ Carrinho</button>`;
 }
 function novoCard(p, rotulo) {
   const d = document.createElement('article');
@@ -250,7 +250,7 @@ function renderHome() {
       <p class="preco-cheio">de ${fmt(total)}</p>
       <p class="preco-pix">${fmt(precoPix(total))} <small>à vista no Pix (−5%)</small></p>
       <p class="parc">ou 12x de ${fmt(parcela12(total))} no cartão</p>
-      <a class="btn-comprar" href="#/kit/${kit.slug}">Ver o kit</a>`;
+      <a title="Ver os detalhes deste kit" class="btn-comprar" href="#/kit/${kit.slug}">Ver o kit</a>`;
     kh.appendChild(d);
   });
   const dg = document.getElementById('destaques');
@@ -564,7 +564,7 @@ function sisCard(s) {
     <h3><a href="#/sistema/${s.slug}">${esc(s.nome)}</a></h3>
     <p class="grupo">${esc(s.tag)}</p>
     ${preco}
-    <a class="btn-comprar" href="#/sistema/${s.slug}">Ver detalhes e agendar</a>`;
+    <a title="Ver os detalhes deste sistema" class="btn-comprar" href="#/sistema/${s.slug}">Ver detalhes e agendar</a>`;
   return d;
 }
 function renderSistemasHome() {
@@ -594,7 +594,7 @@ function montarAgenda(boxId, servico, rotuloAgenda) {
         <label><input type="radio" name="agt-${boxId}" value="Acesso remoto"> 💻 Acesso remoto</label>
       </span>
     </label>
-    <button type="button" class="btn-comprar grande ag-enviar" style="border:0;cursor:pointer;width:100%">Solicitar agendamento no WhatsApp</button>`;
+    <button title="Solicitar o agendamento pelo WhatsApp" type="button" class="btn-comprar grande ag-enviar" style="border:0;cursor:pointer;width:100%">Solicitar agendamento no WhatsApp</button>`;
   box.querySelector('.ag-enviar').onclick = () => {
     const nome = box.querySelector('.ag-nome').value.trim();
     const fone = box.querySelector('.ag-fone').value.trim();
@@ -640,8 +640,8 @@ function renderSistema(slug) {
       </div>
       <div class="grade-box" style="margin-top:16px" id="ks-resumo"></div>
       <p class="parc">${esc(s.obs)}</p>`;
-    ac.innerHTML = `<a class="btn-comprar grande" href="#" id="s-btn-pagar" style="max-width:460px">Contratar no WhatsApp</a>
-      <a class="btn-whats grande" href="#" id="s-btn-demo" target="_blank" rel="noopener" style="max-width:460px">Tirar dúvidas no WhatsApp</a>
+    ac.innerHTML = `<a title="Pagar a implantação pelo Mercado Pago" class="btn-comprar grande" href="#" id="s-btn-pagar" style="max-width:460px">Contratar no WhatsApp</a>
+      <a title="Tirar dúvidas no WhatsApp" class="btn-whats grande" href="#" id="s-btn-demo" target="_blank" rel="noopener" style="max-width:460px">Tirar dúvidas no WhatsApp</a>
       <p class="entrega">Pagou a implantação? Use o formulário abaixo pra agendar a instalação e o treinamento. Prefere conversar antes? Chama no WhatsApp que a gente faz uma demonstração sem compromisso.</p>`;
     const resumo = () => {
       const tipo = s.implantacao[parseInt((document.querySelector('input[name="ks-tipo"]:checked') || {}).value || '0', 10)];
@@ -679,7 +679,7 @@ function renderSistema(slug) {
       <p class="preco-impl" style="margin-top:14px">Implantação: <b>de R$ 400 a R$ 650</b>, conforme os módulos escolhidos.</p>
       <p class="parc">O valor exato da implantação é definido na conversa de ativação, conforme o que a sua loja precisa — sem compromisso. Na ativação, a gente configura sua loja e treina você.</p>
       <div class="sob-consulta" style="margin-top:14px">🔌 <strong>Integração personalizada via API — valor sob análise:</strong> precisa conectar o 2kclick a outro site ou plataforma? A gente analisa a API e monta o orçamento da integração. <a href="https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Vi na loja da K\'infor o 2kclick e quero uma integração personalizada via API. Pode analisar pra mim?')}" target="_blank" rel="noopener">Pedir análise no WhatsApp</a></div>`;
-    ac.innerHTML = `<a class="btn-whats grande" href="#" id="s-btn-2k" target="_blank" rel="noopener" style="max-width:460px">Quero o 2kclick — falar no WhatsApp</a>
+    ac.innerHTML = `<a title="Falar no WhatsApp pra contratar o 2kClick" class="btn-whats grande" href="#" id="s-btn-2k" target="_blank" rel="noopener" style="max-width:460px">Quero o 2kclick — falar no WhatsApp</a>
       <p class="entrega">A gente ativa sua loja, configura o catálogo e treina você — por visita ou acesso remoto, agendando no formulário abaixo.</p>`;
     const resumoKk = () => {
       const ints = [...document.querySelectorAll('.kk-int:checked')].map(c => s.integracoes[parseInt(c.value, 10)]);
@@ -704,7 +704,7 @@ function renderSistema(slug) {
     precoEl.innerHTML = `<h3 style="margin-bottom:4px">Como funciona</h3>
       ${s.passos.map(p => `<div style="margin-top:12px"><b>${esc(p.titulo)}</b><br><span style="color:var(--secundario);font-size:14px;line-height:1.55">${esc(p.desc)}</span></div>`).join('')}
       <p class="parc" style="margin-top:14px">Sem preço de prateleira: cada projeto é único, e o investimento é definido na proposta, depois da análise — você só aprova se fizer sentido pro seu negócio.</p>`;
-    ac.innerHTML = `<a class="btn-whats grande" href="https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Vi na loja da K\'infor o serviço de Desenvolvimento de Sistemas Sob Medida e quero pedir uma análise do meu projeto.')}" target="_blank" rel="noopener" style="max-width:460px">Pedir análise do meu projeto</a>
+    ac.innerHTML = `<a title="Pedir a análise do seu projeto no WhatsApp" class="btn-whats grande" href="https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Vi na loja da K\'infor o serviço de Desenvolvimento de Sistemas Sob Medida e quero pedir uma análise do meu projeto.')}" target="_blank" rel="noopener" style="max-width:460px">Pedir análise do meu projeto</a>
       <p class="entrega">Chama no WhatsApp e conta o que você precisa: a gente faz o briefing, analisa o seu projeto e apresenta a proposta sem compromisso.</p>`;
     document.getElementById('s-agenda').innerHTML = '';
   }
@@ -741,7 +741,7 @@ function renderDigitais() {
       <p class="grupo">${esc(d.cat)}</p>
       <p class="preco-pix">${fmt(d.preco)} <small>à vista</small></p>
       <p class="parc">ou parcele no cartão no checkout · garantia de 7 dias</p>
-      <a class="btn-comprar" href="${d.checkout}" target="_blank" rel="noopener">Comprar — receber agora</a>`;
+      <a title="Comprar e receber agora" class="btn-comprar" href="${d.checkout}" target="_blank" rel="noopener">Comprar — receber agora</a>`;
     g.appendChild(card);
   });
 }
@@ -767,7 +767,7 @@ function renderSites() {
       <p class="grupo">${esc(m.segmento)}</p>
       <p class="preco-pix" style="font-size:17px">${fmt(690)} <small>site institucional</small></p>
       <p class="parc">Versão e-commerce: ${fmt(1490)} · suporte desde ${fmt(99.9)}/mês</p>
-      <a class="btn-comprar" href="#/site-modelo/${m.slug}">Ver a prévia</a>`;
+      <a title="Ver a prévia deste modelo de site" class="btn-comprar" href="#/site-modelo/${m.slug}">Ver a prévia</a>`;
     g.appendChild(card);
   });
 }
@@ -787,7 +787,7 @@ function montarAgendaSite(boxId, modelo) {
       </span>
     </label>
     <label style="flex-direction:row;align-items:center;gap:7px;font-weight:normal"><input type="checkbox" class="ag-suporte"> Quero incluir o plano de suporte mensal (desde ${fmt(99.9)}/mês)</label>
-    <button type="button" class="btn-comprar grande ag-enviar" style="border:0;cursor:pointer;width:100%">Solicitar agendamento no WhatsApp</button>`;
+    <button title="Solicitar o agendamento pelo WhatsApp" type="button" class="btn-comprar grande ag-enviar" style="border:0;cursor:pointer;width:100%">Solicitar agendamento no WhatsApp</button>`;
   box.querySelector('.ag-enviar').onclick = () => {
     const nome = box.querySelector('.ag-nome').value.trim();
     const fone = box.querySelector('.ag-fone').value.trim();
@@ -811,11 +811,11 @@ function renderSiteModelo(slug) {
       <div class="passo"><b>🌐 Site institucional — ${fmt(690)}</b>
         <p>Montagem completa neste modelo, com seu nome, fotos e cores: até 5 páginas/seções, botão de WhatsApp em todas as páginas, mapa/endereço, formulário de contato e configuração do seu domínio.</p>
         <p class="parc">Pagamento único · suporte opcional: ${fmt(99.9)}/mês</p>
-        <button type="button" class="btn-comprar" id="sm-pagar-inst" style="border:0;cursor:pointer;width:100%">Contratar no WhatsApp</button></div>
+        <button title="Pagar a criação pelo Mercado Pago" type="button" class="btn-comprar" id="sm-pagar-inst" style="border:0;cursor:pointer;width:100%">Contratar no WhatsApp</button></div>
       <div class="passo"><b>🛒 Versão e-commerce — ${fmt(1490)}</b>
         <p>Tudo do institucional + a sua loja vendendo online: checkout e meios de pagamento configurados, regras de frete/entrega local, cadastro inicial de até 50 produtos feito pela K'infor, treinamento pra você tocar a loja e integração com o WhatsApp.</p>
         <p class="parc">Pagamento único · suporte opcional: ${fmt(149.9)}/mês</p>
-        <button type="button" class="btn-comprar" id="sm-pagar-ecom" style="border:0;cursor:pointer;width:100%">Contratar no WhatsApp</button></div>
+        <button title="Pagar a implantação pelo Mercado Pago" type="button" class="btn-comprar" id="sm-pagar-ecom" style="border:0;cursor:pointer;width:100%">Contratar no WhatsApp</button></div>
     </div>
     <p class="entrega">Contratou? Agende o <strong>briefing</strong> no formulário abaixo pra gente montar o seu site. No briefing você também pode incluir o <strong>plano de suporte</strong>: site no ar monitorado, backup, atualizações técnicas e pequenas alterações de conteúdo todo mês.</p>`;
   document.getElementById('sm-pagar-inst').onclick = () => window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent('Olá! Quero contratar a criação do site institucional (' + fmt(690) + ') que vi na loja da K\'infor. Pode me passar os próximos passos?'), '_blank');
@@ -896,10 +896,10 @@ function renderDores() {
       <h3>${esc(dv.titulo)}</h3>
       <p class="dor-resolve">Resolve com: <b>${esc(dv.sistema)}</b></p>
       ${semEmbed
-        ? `<a class="btn-comprar" href="https://youtube.com/shorts/${dv.yt}" target="_blank" rel="noopener" style="margin-top:10px">▶ Assistir no YouTube</a>
-           <a class="btn-comprar" href="#/sistema/${dv.slug}" style="margin-top:8px">${esc(dv.cta)}</a>`
-        : `<button type="button" class="btn-comprar dor-abrir" style="border:0;cursor:pointer;width:100%;margin-top:10px">▶ Assistir ao vídeo</button>
-           <a class="btn-comprar" href="#/sistema/${dv.slug}" style="margin-top:8px">${esc(dv.cta)}</a>`}`;
+        ? `<a title="Assistir ao vídeo no YouTube" class="btn-comprar" href="https://youtube.com/shorts/${dv.yt}" target="_blank" rel="noopener" style="margin-top:10px">▶ Assistir no YouTube</a>
+           <a title="Ver os detalhes deste sistema" class="btn-comprar" href="#/sistema/${dv.slug}" style="margin-top:8px">${esc(dv.cta)}</a>`
+        : `<button title="Assistir ao vídeo" type="button" class="btn-comprar dor-abrir" style="border:0;cursor:pointer;width:100%;margin-top:10px">▶ Assistir ao vídeo</button>
+           <a title="Ver os detalhes deste sistema" class="btn-comprar" href="#/sistema/${dv.slug}" style="margin-top:8px">${esc(dv.cta)}</a>`}`;
     if (!semEmbed) {
       card.querySelector('.dor-thumb').addEventListener('click', () => abrirDor(i));
       card.querySelector('.dor-abrir').addEventListener('click', () => abrirDor(i));
@@ -990,7 +990,7 @@ function renderGamers() {
       <p class="grupo">Pixel Forte · jogo completo</p>
       <p class="dor-resolve">${esc(j.desc)}</p>
       <p class="preco-pix">${fmt(j.preco)} <small>pagamento único</small></p>
-      <a class="btn-comprar" href="https://wa.me/${WHATS}?text=${msg}" target="_blank" rel="noopener">Comprar no WhatsApp</a>`;
+      <a title="Comprar pelo WhatsApp" class="btn-comprar" href="https://wa.me/${WHATS}?text=${msg}" target="_blank" rel="noopener">Comprar no WhatsApp</a>`;
     gj.appendChild(card);
   });
   const gm = document.getElementById('grade-montados');
